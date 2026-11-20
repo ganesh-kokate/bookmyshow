@@ -1,7 +1,6 @@
 package com.bookmyshow.movie.controller;
 
 
-import com.bookmyshow.common.models.AddShowRequest;
 import com.bookmyshow.common.models.AllotSeatRequest;
 import com.bookmyshow.common.models.MovieShowsDTO;
 import com.bookmyshow.common.models.Shows;
@@ -23,16 +22,6 @@ public class ShowController {
 
     private final ShowService showsService;
 
-    @PostMapping("/add")
-    public ResponseEntity<Shows> addShow(
-            @RequestBody AddShowRequest request) {
-
-        Shows show = showsService.creatShow(request);
-
-        return ResponseEntity
-                .status(HttpStatus.CREATED)
-                .body(show);
-    }
 
     @PostMapping("/allotseats")
     public String allotSeatsForShow(@RequestBody AllotSeatRequest request)

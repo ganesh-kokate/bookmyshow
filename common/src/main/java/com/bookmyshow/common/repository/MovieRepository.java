@@ -26,4 +26,6 @@ public interface MovieRepository extends JpaRepository<Movie, Integer> {
     WHERE m.title = :movieName
 """)
     List<AllTheatorsMovie> findMovieByName(@Param("movieName") String movieName);
+
+    Movie findByTitle(String title);
 }
