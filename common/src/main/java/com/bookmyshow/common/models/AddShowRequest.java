@@ -2,6 +2,7 @@ package com.bookmyshow.common.models;
 
 import java.time.LocalDateTime;
 
-public record AddShowRequest( Integer movieId,
-                              LocalDateTime startTime) {
+public record AddShowRequest( String movieName,
+                              LocalDateTime startTime,
+                              String screenName) {
 }

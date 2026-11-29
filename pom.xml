@@ -24,5 +24,6 @@
 		<module>user</module>
 		<module>booking</module>
 		<module>movie</module>
+		<module>admin</module>
 	</modules>
 </project>

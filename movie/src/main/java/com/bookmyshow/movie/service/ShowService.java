@@ -24,42 +24,12 @@ public class ShowService {
     private final PhysicalSeatRepository physicalSeatRepository;
     private record SeatPosition(char row, int column) {}
 
-        public Shows creatShow(AddShowRequest request)
-        {
-            Movie movie = movieRepository.findById(request.movieId())
-                    .orElseThrow(() -> new RuntimeException("Movie not found"));
-
-            // TODO: Later these will come from SecurityContext.
-            String theaterId = "TH010";
-            String screenName = "Screen 1";
-
-            Screen screen = screenRepository
-                    .findByTheaterIdAndScreenName(theaterId, screenName).orElseThrow(() -> new RuntimeException("Screen not found"));;
-
-            LocalDateTime endTime = request.startTime()
-                    .plusMinutes(movie.getDuration());
-
-            String showId = generateShowId();
-
-            Shows show = Shows.builder()
-                        .showId(showId)
-                        .movie(movie)
-                        .screen(screen)
-                        .startTime(request.startTime())
-                        .endTime(endTime)
-                        .build();
-
-            return showsRepository.save(show);
-        }
 
         public List<Shows> getShowByTheater(String theatreId)
         {
             return showsRepository.findByTheaterId(theatreId);
         }
 
-    private String generateShowId() {
-        return "SHOW" + System.currentTimeMillis();
-    }
 
     @Transactional
     public String allotSeatsForShow(AllotSeatRequest request) {
@@ -92,8 +62,8 @@ public class ShowService {
         }
 
         // TODO: Later these will come from SecurityContext.
-        String theaterId = "TH001";
-        String screenName = "Screen 1";
+        String theaterId = "TH010";
+        String screenName = "Screen 2";
 
         String dbSeatFrom = physicalSeatRepository.findDbSeatFrom(theaterId,screenName);
         String dbSeatTo = physicalSeatRepository.findDbSeatTo(theaterId,screenName);

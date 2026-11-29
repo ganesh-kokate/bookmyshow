@@ -5,6 +5,7 @@ import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -37,5 +38,10 @@ public class SeatLockService {
         if (lockToken.equals(currentToken)) {
             redisTemplate.delete(key);
         }
+    }
+
+    public List<String> getLockedSeatOnRedis(List<String> redisKeys){
+
+        return  redisTemplate.opsForValue().multiGet(redisKeys);
     }
 }

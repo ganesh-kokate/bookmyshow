@@ -102,4 +102,9 @@ public class SeatService {
         return confirmSeatResponse;
     }
 
+    public List<String> getLockedSeatOnRedis(List<String> redisKeys)
+    {
+        return seatLockService.getLockedSeatOnRedis(redisKeys);
+    }
+
 }

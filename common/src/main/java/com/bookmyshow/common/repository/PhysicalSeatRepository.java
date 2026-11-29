@@ -1,5 +1,6 @@
 package com.bookmyshow.common.repository;
 
+import com.bookmyshow.common.id.SeatId;
 import com.bookmyshow.common.models.Seat;
 import com.bookmyshow.common.models.ShowSeat;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -8,7 +9,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface PhysicalSeatRepository extends JpaRepository<Seat, String> {
+public interface PhysicalSeatRepository extends JpaRepository<Seat, SeatId> {
 
     @Query(value = """
         SELECT seat_id
