@@ -130,5 +130,21 @@ public class MovieController {
        return movieService.getMovieByName(movieName);
     }
 
+    @GetMapping("/getbytext/{movieText}")
+    public ResponseEntity<ApiResponse<List<Movie>>> getMovieByText(
+            @PathVariable("movieText") String movieText) {
+
+        List<Movie> movies = movieService.getMovieByText(movieText);
+
+        ApiResponse<List<Movie>> response = ApiResponse.<List<Movie>>builder()
+                .success(true)
+                .message("Movies fetched successfully")
+                .data(movies)
+                .build();
+
+        return ResponseEntity.ok(response);
+
+    }
+
 
 }

@@ -25,6 +25,7 @@ public class AdminService {
 
 
     public List<String> getScreensByTheaterId() {
+        //TODO change logic with spring security
         String theaterId = "TH001";
         return screenRepository.getScreensByTheaterId(theaterId);
     }

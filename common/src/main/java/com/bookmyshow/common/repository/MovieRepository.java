@@ -28,4 +28,7 @@ public interface MovieRepository extends JpaRepository<Movie, Integer> {
     List<AllTheatorsMovie> findMovieByName(@Param("movieName") String movieName);
 
     Movie findByTitle(String title);
+
+    @Query("SELECT m FROM Movie m WHERE m.title LIKE %:text%")
+    List<Movie> getMovieByText(String text);
 }

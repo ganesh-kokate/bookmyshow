@@ -11,9 +11,11 @@ import com.bookmyshow.seat.service.SeatService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
+import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -56,8 +58,8 @@ public class BookingService {
         LocalDateTime now = LocalDateTime.now();
         for (ShowSeat seat : seats) {
             seat.setBooking(booking);
-            seat.setStatus(SeatStatus.locked);
-            seat.setLockedAt(now);
+           // seat.setStatus(SeatStatus.locked);
+            //seat.setLockedAt(now);
         }
 
         seatRepository.saveAll(seats);
@@ -94,7 +96,42 @@ public class BookingService {
     public AvailableSeats getAvailableSeatByScreen(String showId)
     {
         List<AvailableSeatResponceForScreen> seats = seatRepository.findSeatsByScreen(showId);
-        return new AvailableSeats(showId, seats);
+
+        List<String> redisKeys = seats.stream()
+                .filter(seat -> seat.status() != SeatStatus.booked)
+                .map(seat -> "seat-lock:" + seat.seatId() + "-showid:" + showId.toLowerCase())
+                .toList();
+
+        List<String> lockOwners = seatService.getLockedSeatOnRedis(redisKeys);
+
+        List<AvailableSeatResponceForScreen> response = new ArrayList<>();
+
+        for (int i = 0; i < seats.size(); i++) {
+
+            var seat = seats.get(i);
+
+            SeatStatus status;
+
+            if (seat.status() == SeatStatus.booked) {
+                status = SeatStatus.booked;
+            }
+            else if (lockOwners != null && lockOwners.get(i) != null) {
+                status = SeatStatus.locked;
+            }
+            else {
+                status = SeatStatus.available;
+            }
+
+            response.add(
+                    new AvailableSeatResponceForScreen(
+                            seat.seatId(),
+                            status,
+                            seat.price()
+                    )
+            );
+        }
+
+        return new AvailableSeats(showId, response);
     }
 
 

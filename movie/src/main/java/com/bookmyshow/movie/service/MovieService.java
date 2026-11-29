@@ -175,4 +175,9 @@ public class MovieService {
     {
        return movieRepository.findMovieByName(movieName);
     }
+
+    public List<Movie> getMovieByText(String text)
+    {
+        return movieRepository.getMovieByText(text);
+    }
 }
